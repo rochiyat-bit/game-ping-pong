@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game - Classic Ping Pong</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏓 PONG GAME</h1>
+            <p class="subtitle">Game Ping Pong Klasik</p>
+        </header>
+
+        <div class="game-wrapper">
+            <!-- Menu Screen -->
+            <div id="menuScreen" class="screen active">
+                <div class="menu-content">
+                    <h2>Pilih Mode Permainan</h2>
+
+                    <div class="menu-buttons">
+                        <button class="menu-btn" onclick="startGame('single')">
+                            <span class="btn-icon">🎮</span>
+                            <span class="btn-text">Single Player</span>
+                            <span class="btn-desc">Melawan AI</span>
+                        </button>
+
+                        <button class="menu-btn" onclick="startGame('two-player')">
+                            <span class="btn-icon">👥</span>
+                            <span class="btn-text">Two Players</span>
+                            <span class="btn-desc">Bermain Berdua</span>
+                        </button>
+                    </div>
+
+                    <div class="difficulty-selector">
+                        <h3>Tingkat Kesulitan AI:</h3>
+                        <div class="difficulty-buttons">
+                            <button class="diff-btn active" onclick="setDifficulty('easy')">Mudah</button>
+                            <button class="diff-btn" onclick="setDifficulty('medium')">Sedang</button>
+                            <button class="diff-btn" onclick="setDifficulty('hard')">Sulit</button>
+                        </div>
+                    </div>
+
+                    <div class="high-score">
+                        <h3>High Score: <span id="highScoreDisplay">0</span></h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Screen -->
+            <div id="gameScreen" class="screen">
+                <div class="score-board">
+                    <div class="player-score">
+                        <span class="player-name">Player 1</span>
+                        <span class="score" id="player1Score">0</span>
+                    </div>
+                    <div class="divider">-</div>
+                    <div class="player-score">
+                        <span class="score" id="player2Score">0</span>
+                        <span class="player-name" id="player2Name">AI</span>
+                    </div>
+                </div>
+
+                <canvas id="gameCanvas"></canvas>
+
+                <div class="controls-info">
+                    <div class="control">
+                        <strong>Player 1:</strong> W/S atau ↑/↓
+                    </div>
+                    <div class="control" id="player2Controls">
+                        <strong>AI:</strong> Otomatis
+                    </div>
+                    <div class="control">
+                        <strong>Touch:</strong> Geser di sisi kiri/kanan layar
+                    </div>
+                </div>
+
+                <button class="btn-back" onclick="backToMenu()">← Kembali ke Menu</button>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen">
+                <div class="gameover-content">
+                    <h2>GAME OVER!</h2>
+                    <div class="winner-announcement">
+                        <p id="winnerText"></p>
+                    </div>
+                    <div class="final-score">
+                        <p>Skor Akhir: <span id="finalScore"></span></p>
+                        <p id="newHighScore" class="new-high-score" style="display: none;">
+                            🎉 HIGH SCORE BARU! 🎉
+                        </p>
+                    </div>
+                    <div class="gameover-buttons">
+                        <button class="menu-btn" onclick="restartGame()">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">Main Lagi</span>
+                        </button>
+                        <button class="menu-btn" onclick="backToMenu()">
+                            <span class="btn-icon">🏠</span>
+                            <span class="btn-text">Menu Utama</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Gunakan keyboard atau touch screen untuk bermain</p>
+            <p>Pemain pertama yang mencapai 5 poin menang!</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
